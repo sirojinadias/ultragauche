@@ -3,11 +3,14 @@ import Image from "next/image";
 import { Radio } from "@/components/radio";
 import artwork from "../../public/artwork.jpg";
 
-const PRESAVE = "https://wiseband.lnk.to/Iris2000-Ultra-Gauche";
-const LINKS = [
+const BUTTONS = [
+  ["Pre-save", "https://wiseband.lnk.to/Iris2000-Ultra-Gauche"],
   ["Boutique", "https://8vbk21-wa.myshopify.com"],
+] as const;
+const LINKS = [
   ["Instagram", "https://www.instagram.com/iris2000_music/"],
   ["TikTok", "https://www.tiktok.com/@iris2000music"],
+  ["YouTube", "https://www.youtube.com/@iris2000music"],
 ] as const;
 
 export default function Home() {
@@ -29,9 +32,13 @@ export default function Home() {
         </div>
         <div className="infos">
           <p className="credit">Iris2000 — nouveau single</p>
-          <a className="presave" href={PRESAVE} target="_blank" rel="noopener">
-            Pré-sauvegarder
-          </a>
+          <div className="boutons">
+            {BUTTONS.map(([label, href]) => (
+              <a key={href} className="bouton" href={href} target="_blank" rel="noopener">
+                {label}
+              </a>
+            ))}
+          </div>
           <nav className="liens" aria-label="Liens Iris2000">
             {LINKS.map(([label, href]) => (
               <a key={href} href={href} target="_blank" rel="noopener">

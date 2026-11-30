@@ -44,12 +44,13 @@ body {
 .artwork img { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--radio-height) - 8vw); object-fit: contain; }
 .infos { align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
 .credit { margin: 0; font-size: clamp(1rem, 2vw, 1.75rem); letter-spacing: 0.04em; }
-.presave { display: inline-block; padding: 0.55em 0.9em 0.5em; background: var(--rose); color: var(--noir); font-size: clamp(1.4rem, 2.6vw, 2.4rem); letter-spacing: 0.03em; text-decoration: none; border: 2px solid var(--rose); }
-.presave:hover { background: var(--noir); color: var(--rose); }
+.boutons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.bouton { display: inline-block; padding: 0.55em 0.9em 0.5em; background: var(--rose); color: var(--noir); font-size: clamp(1.4rem, 2.6vw, 2.4rem); letter-spacing: 0.03em; text-decoration: none; border: 2px solid var(--rose); }
+.bouton:hover { background: var(--noir); color: var(--rose); }
 .liens { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; font-size: clamp(1rem, 1.6vw, 1.4rem); letter-spacing: 0.04em; }
 .liens a { color: var(--rose); text-decoration: none; border-bottom: 2px solid transparent; }
 .liens a:hover { border-bottom-color: var(--rose); }
-.presave:focus-visible, .liens a:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+.bouton:focus-visible, .liens a:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
 
 @media (max-width: 900px) {
   .landing { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 6vw; padding: 7vw 7vw 9vw; }
