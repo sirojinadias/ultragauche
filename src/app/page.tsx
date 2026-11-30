@@ -39,7 +39,7 @@ export default function Home() {
       />
       <main className="landing">
         <h1 className="logo">
-          <span>Ultra</span>
+          <span>Ultra</span>{" "}
           <span>Gauche</span>
         </h1>
         <div className="artwork">
