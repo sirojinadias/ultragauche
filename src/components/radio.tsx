@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+export type Track = { src: string; title: string; note?: string };
+
 const OFF_KEY = "ug-radio-off";
 const DEFAULT_VOLUME = 70;
 /** Events that let a page start sound (HTML user activation). */
@@ -18,8 +20,12 @@ function Icon({ d }: { d: string }) {
   );
 }
 
-/** One fixed radio strip at the bottom of the page, looping the single. Starts on its own unless paused earlier in the session. */
-export function Radio({ src, title, artist }: { src: string; title: string; artist: string }) {
+/**
+ * One fixed radio strip at the bottom of the page. Plays the tracks in order (the first one is the new single)
+ * and loops the playlist. Starts on its own unless paused earlier in the session.
+ */
+export function Radio({ tracks, artist }: { tracks: Track[]; artist: string }) {
+  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -29,6 +35,7 @@ export function Radio({ src, title, artist }: { src: string; title: string; arti
   const root = useRef<HTMLElement>(null);
   const marquee = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
+  const keepPlaying = useRef(false);
 
   // Each repeat spans the whole title area, so the text crosses the full strip.
   useEffect(() => {
@@ -58,6 +65,22 @@ export function Radio({ src, title, artist }: { src: string; title: string; arti
     return stop;
   }, []);
 
+  // Changing track keeps playing if the radio was playing.
+  useEffect(() => {
+    const el = audio.current;
+    if (!el || !keepPlaying.current) return;
+    keepPlaying.current = false;
+    el.play().catch(() => {});
+  }, [index]);
+
+  function change(step: number, autoplay = playing) {
+    keepPlaying.current = autoplay;
+    setMessage(null);
+    setTime(0);
+    setDuration(0);
+    setIndex((i) => (i + step + tracks.length) % tracks.length);
+  }
+
   async function toggle() {
     const el = audio.current;
     if (!el) return;
@@ -75,11 +98,14 @@ export function Radio({ src, title, artist }: { src: string; title: string; arti
     }
   }
 
-  const text = message ?? `${artist} — ${title} — nouveau single`;
+  const current = tracks[index];
+  const text = message ?? [artist, current.title, current.note].filter(Boolean).join(" — ");
+  const several = tracks.length > 1;
 
   return (
     <aside ref={root} className="radio" aria-label={`Radio ${artist}`} data-playing={playing}>
       <span className="radio-label">Radio</span>
+      <span className="radio-number" aria-hidden="true">{index + 1}</span>
       <button
         className="radio-play"
         type="button"
@@ -99,6 +125,16 @@ export function Radio({ src, title, artist }: { src: string; title: string; arti
       <output className="radio-time" aria-label="Temps de lecture">
         {clock(time)}{duration ? ` / ${clock(duration)}` : ""}
       </output>
+      {several && (
+        <>
+          <button className="radio-skip" type="button" aria-label="Morceau précédent" onClick={() => change(-1)}>
+            <Icon d="M8 3v10L1 8zM15 3v10L8 8z" />
+          </button>
+          <button className="radio-skip" type="button" aria-label="Morceau suivant" onClick={() => change(1)}>
+            <Icon d="M1 3v10l7-5zM8 3v10l7-5z" />
+          </button>
+        </>
+      )}
       <div className="radio-volume">
         <label htmlFor="radio-volume">Volume</label>
         <input
@@ -120,13 +156,14 @@ export function Radio({ src, title, artist }: { src: string; title: string; arti
       </div>
       <audio
         ref={audio}
-        src={src}
+        src={current.src}
         preload="auto"
-        loop
+        loop={!several}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime || 0)}
+        onEnded={() => change(1, true)}
         onError={() => setMessage("Morceau indisponible pour le moment.")}
       />
     </aside>

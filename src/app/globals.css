@@ -77,6 +77,8 @@ body {
   letter-spacing: 0.04em;
 }
 .radio-label { display: grid; place-items: center; padding: 0 16px; background: var(--rose); color: var(--noir); white-space: nowrap; }
+.radio-number { align-self: center; display: grid; place-items: center; width: 30px; height: 36px; margin: 0 6px; background: var(--rose); color: var(--noir); font-size: 24px; }
+.radio-skip { border-left: 1px solid var(--rose) !important; }
 .radio button { flex-shrink: 0; display: grid; place-items: center; width: 52px; color: var(--rose); background: none; border: 0; cursor: pointer; }
 .radio button:hover, .radio button[aria-pressed="true"] { color: var(--noir); background: var(--rose); }
 .radio button:focus-visible { outline: 2px solid var(--rose); outline-offset: -4px; }
@@ -100,7 +102,9 @@ body {
 @media (max-width: 760px) {
   .radio-volume { display: none; }
   .radio-label { padding: 0 10px; font-size: 14px; }
-  .radio-time { padding: 0 10px; font-size: 14px; }
+  .radio-time { display: none; }
+  .radio button { width: 44px; }
+  .radio-number { width: 24px; height: 30px; font-size: 20px; }
 }
 @media (max-width: 420px) { .radio-label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .radio-scroll { animation: none; } .radio-scroll span + span { display: none; } }

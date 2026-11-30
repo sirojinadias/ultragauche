@@ -1,12 +1,16 @@
 import Image from "next/image";
 
-import { Radio } from "@/components/radio";
+import { Radio, type Track } from "@/components/radio";
 import artwork from "../../public/artwork.jpg";
 
 const BUTTONS = [
   ["Pre-save", "https://wiseband.lnk.to/Iris2000-Ultra-Gauche"],
   ["Boutique", "https://8vbk21-wa.myshopify.com"],
 ] as const;
+const TRACKS: Track[] = [
+  { src: "/ultra-gauche.m4a", title: "Ultra Gauche", note: "nouveau single" },
+  { src: "/sortie-d-usine.m4a", title: "Sortie d'Usine" },
+];
 const LINKS = [
   ["Instagram", "https://www.instagram.com/iris2000_music/"],
   ["TikTok", "https://www.tiktok.com/@iris2000music"],
@@ -48,7 +52,7 @@ export default function Home() {
           </nav>
         </div>
       </main>
-      <Radio src="/ultra-gauche.m4a" title="Ultra Gauche" artist="Iris2000" />
+      <Radio tracks={TRACKS} artist="Iris2000" />
     </>
   );
 }
