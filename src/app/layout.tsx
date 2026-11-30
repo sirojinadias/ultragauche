@@ -11,12 +11,19 @@ const anton = Anton({
 export const metadata: Metadata = {
   metadataBase: new URL("https://ultragauche.lol"),
   title: "Iris2000 — Ultra Gauche",
-  description: "Ultra Gauche, le nouveau single d'Iris2000.",
+  description: "Ultra Gauche, le nouveau single d'Iris2000. Pre-save, boutique, et la radio Iris2000 : Ultra Gauche et Sortie d'Usine.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Iris2000 — Ultra Gauche",
     description: "Le nouveau single d'Iris2000.",
-    images: [{ url: "/artwork.jpg", width: 1080, height: 1350 }],
+    type: "music.song",
+    url: "/",
+    siteName: "Iris2000",
+    locale: "fr_FR",
+    images: [{ url: "/artwork.jpg", width: 1080, height: 1350, alt: "Pochette d'Ultra Gauche" }],
   },
+  twitter: { card: "summary_large_image", images: ["/artwork.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#000000" };

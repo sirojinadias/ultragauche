@@ -17,9 +17,26 @@ const LINKS = [
   ["YouTube", "https://www.youtube.com/@iris2000music"],
 ] as const;
 
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "MusicRecording",
+  name: "Ultra Gauche",
+  url: "https://ultragauche.lol",
+  image: "https://ultragauche.lol/artwork.jpg",
+  byArtist: {
+    "@type": "MusicGroup",
+    name: "Iris2000",
+    sameAs: LINKS.map(([, href]) => href),
+  },
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <main className="landing">
         <h1 className="logo">
           <span>Ultra</span>
