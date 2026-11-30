@@ -3,6 +3,13 @@ import Image from "next/image";
 import { Radio } from "@/components/radio";
 import artwork from "../../public/artwork.jpg";
 
+const PRESAVE = "https://wiseband.lnk.to/Iris2000-Ultra-Gauche";
+const LINKS = [
+  ["Boutique", "https://8vbk21-wa.myshopify.com"],
+  ["Instagram", "https://www.instagram.com/iris2000_music/"],
+  ["TikTok", "https://www.tiktok.com/@iris2000music"],
+] as const;
+
 export default function Home() {
   return (
     <>
@@ -20,7 +27,19 @@ export default function Home() {
             placeholder="blur"
           />
         </div>
-        <p className="credit">Iris2000 — nouveau single</p>
+        <div className="infos">
+          <p className="credit">Iris2000 — nouveau single</p>
+          <a className="presave" href={PRESAVE} target="_blank" rel="noopener">
+            Pré-sauvegarder
+          </a>
+          <nav className="liens" aria-label="Liens Iris2000">
+            {LINKS.map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener">
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </main>
       <Radio src="/ultra-gauche.m4a" title="Ultra Gauche" artist="Iris2000" />
     </>

@@ -9,6 +9,7 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ultragauche.lol"),
   title: "Iris2000 — Ultra Gauche",
   description: "Ultra Gauche, le nouveau single d'Iris2000.",
   openGraph: {
