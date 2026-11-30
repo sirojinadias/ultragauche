@@ -43,3 +43,6 @@ next-env.d.ts
 # Masters audio (trop lourds pour git, gardés en local)
 *.wav
 .DS_Store
+
+# Sources image lourdes
+*.heic
