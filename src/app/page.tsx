@@ -4,7 +4,7 @@ import { Radio, type Track } from "@/components/radio";
 import artwork from "../../public/artwork.jpg";
 
 const BUTTONS = [
-  ["Pre-save", "https://wiseband.lnk.to/Iris2000-Ultra-Gauche"],
+  ["Écouter", "https://wiseband.lnk.to/Iris2000-Ultra-Gauche"],
   ["Boutique", "https://8vbk21-wa.myshopify.com"],
 ] as const;
 const TRACKS: Track[] = [

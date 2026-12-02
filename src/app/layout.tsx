@@ -11,7 +11,7 @@ const anton = Anton({
 export const metadata: Metadata = {
   metadataBase: new URL("https://ultragauche.lol"),
   title: "Iris2000 — Ultra Gauche",
-  description: "Ultra Gauche, le nouveau single d'Iris2000. Pre-save, boutique, et la radio Iris2000 : Ultra Gauche et Sortie d'Usine.",
+  description: "Ultra Gauche, le nouveau single d'Iris2000. Écouter, boutique, et la radio Iris2000 : Ultra Gauche et Sortie d'Usine.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
